@@ -4,7 +4,7 @@ go 1.26.1
 
 require (
 	github.com/romaine-life/auth v0.1.72
-	github.com/romaine-life/fzt v0.2.121
+	github.com/romaine-life/fzt v0.2.122
 	gopkg.in/yaml.v3 v3.0.1
 )
 
