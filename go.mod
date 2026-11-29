@@ -3,7 +3,7 @@ module github.com/romaine-life/fzt-frontend
 go 1.26.1
 
 require (
-	github.com/romaine-life/auth v0.1.75
+	github.com/romaine-life/auth v0.1.76
 	github.com/romaine-life/fzt v0.2.122
 	gopkg.in/yaml.v3 v3.0.1
 )
