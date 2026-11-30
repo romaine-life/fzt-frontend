@@ -53,7 +53,7 @@ up repositories, and its OpenBao job backs up the secret.
 
 The route's annotations are its down alert: the NAS's `homesvc health` checks
 /health each minute and alerts through ntfy. Its logs are in the pile:
-`log-search <words> --pc cluster --app fzt-frontend`.
+`search logs <words> --pc cluster --app fzt-frontend`.
 
 The main publishing job signs in to Forgejo's registry with its own short-lived job token,
 which nelson's Forgejo integration ci-image-publish takes for the suites' release workflow on
