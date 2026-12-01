@@ -1,7 +1,7 @@
 # fzt-frontend
 
 Canonical menu and bookmark tree API, home-only at
-https://fzt-frontend.home.romaine.life. Work: [FORGEJO-6](https://openproject.home.romaine.life/wp/FORGEJO-6),
+<https://fzt-frontend.home.romaine.life>. Work: [FORGEJO-6](https://openproject.home.romaine.life/wp/FORGEJO-6),
 service project [FZTF](https://openproject.home.romaine.life/projects/FZTF).
 The Go module keeps its github.com/romaine-life/fzt-frontend import path;
 Forgejo is the repository and release authority, and GitHub is a push mirror.
@@ -17,9 +17,9 @@ It does not issue credentials or have a browser login UI. /health is the
 unauthenticated operational probe; /fzt/tree/:id requires authentication.
 The homepage supplies auth.romaine.life's JWT and the CLI an OpenBao home token.
 
-Every successful write commits trees/<id>.json to romaine-life/at on Forgejo
+Every successful write commits `trees/<id>.json` to romaine-life/at on Forgejo
 through SSH on the home network. The write deploy key belongs to that repo
-only. backend/forgejo_known_hosts pins the host key obtained directly from
+only. `backend/forgejo-known-hosts` pins the host key obtained directly from
 the NAS's Forgejo container; keys learned from the network are never accepted.
 Optimistic versions, push-race retries and menu invariants remain enforced.
 
@@ -67,8 +67,6 @@ STORE_DEPLOY_KEY_FILE to an authorized key; the checked-in host pin is mandatory
 Set PORT if needed. backend/server.js starts the service; npm test in backend
 runs the store tests. CI runs Go vet/tests, the no-HS256 guard, backend tests,
 and the container build/smoke gate on the home runners.
-
-
 
 ## Retiring AKS (FORGEJO-6)
 

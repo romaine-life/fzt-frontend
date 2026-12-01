@@ -14,7 +14,7 @@ releases v0.1.N: the module's tag and source, the image under the same tag, and 
 
 ## Where this fits
 
-```
+```text
 my-homepage           romaine-api.py            (any browser tab,
 (static SPA at         CLI on a dev box;          terminal, or
  homepage.romaine     mints its own JWT          script with a
@@ -48,7 +48,7 @@ calling the API for the first time).
 | Method | Path                | Body                                | Response                                                 |
 |--------|---------------------|-------------------------------------|----------------------------------------------------------|
 | GET    | `/fzt/tree/:id`     | —                                   | `{ id, tree, version, updatedAt }` with refs resolved    |
-| PUT    | `/fzt/tree/:id`     | `{ tree, baseVersion }`             | `{ id, tree, version, updatedAt }` after writing v(N+1) |
+| PUT    | `/fzt/tree/:id`     | `{ tree, baseVersion }`             | `{ id, tree, version, updatedAt }` after writing v(N+1)  |
 
 A never-saved tree GETs as `{ tree: [], version: 0, updatedAt: null }`
 so callers don't have to special-case 404.
