@@ -145,6 +145,13 @@ func MenuTreeID(sub string) string {
 // file as YAML. The tree id comes from the token's owner grant.
 // Returns (item count, version number, error).
 func SyncMenu(configDir string) (int, int, error) {
+	if tree, ok := workMachineTree(); ok {
+		doc, err := fetchWork(tree)
+		if err != nil {
+			return 0, 0, err
+		}
+		return writeMenuCache(configDir, doc.Tree, doc.Version)
+	}
 	token, err := ReadAuthToken()
 	if err != nil {
 		return 0, 0, err
@@ -178,6 +185,14 @@ func SyncMenu(configDir string) (int, int, error) {
 // SaveMenu PUTs the caller's menu tree and updates the local cache. The tree
 // id comes from the token's owner grant. Returns the new version.
 func SaveMenu(configDir string, menu []interface{}, baseVersion int) (int, error) {
+	if tree, ok := workMachineTree(); ok {
+		version, err := saveWork(tree, menu, baseVersion)
+		if err != nil {
+			return 0, err
+		}
+		writeMenuCache(configDir, menu, version)
+		return version, nil
+	}
 	token, err := ReadAuthToken()
 	if err != nil {
 		return 0, err
@@ -246,6 +261,13 @@ func yamlEntries(items []interface{}) []core.YAMLEntry {
 // cache. A failure is returned, not read as "not stale", so the menu can say it
 // couldn't check: an *AuthError when signing in failed.
 func CheckMenuStale(configDir string) (bool, error) {
+	if tree, ok := workMachineTree(); ok {
+		doc, err := fetchWork(tree)
+		if err != nil {
+			return false, fmt.Errorf("checking the menu: %w", err)
+		}
+		return menuNewerThanCache(configDir, doc.UpdatedAt)
+	}
 	token, err := ReadAuthToken()
 	if err != nil {
 		return false, err
@@ -259,6 +281,11 @@ func CheckMenuStale(configDir string) (bool, error) {
 	if err != nil {
 		return false, fmt.Errorf("checking the menu: %w", err)
 	}
+	return menuNewerThanCache(configDir, updatedAt)
+}
+
+// menuNewerThanCache reports whether a tree saved at updatedAt is newer than the cache.
+func menuNewerThanCache(configDir, updatedAt string) (bool, error) {
 	if updatedAt == "" {
 		return false, nil // never saved
 	}
