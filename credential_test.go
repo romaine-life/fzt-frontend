@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	authclient "github.com/romaine-life/auth/client"
+	authclient "forgejo.romaine.life/romaine-life/auth-client"
 	"github.com/romaine-life/fzt/core"
 )
 
