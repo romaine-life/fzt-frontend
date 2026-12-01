@@ -4,7 +4,7 @@ go 1.26.1
 
 require (
 	forgejo.romaine.life/romaine-life/auth-client v0.1.0
-	github.com/romaine-life/fzt v0.2.123
+	github.com/romaine-life/fzt v0.2.124
 	gopkg.in/yaml.v3 v3.0.1
 )
 
