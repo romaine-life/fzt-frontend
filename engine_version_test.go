@@ -5,6 +5,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"regexp"
+	"strings"
 	"testing"
 )
 
@@ -12,6 +13,11 @@ import (
 // engine version, read from the build with no -X flag. A test binary records no
 // dependencies, so the test builds one.
 func TestEngineVersionIsTheRequiredFzt(t *testing.T) {
+	// A Go workspace builds fzt from its own checkout, which has no version: merge-queue
+	// tests an fzt change that way, with this module as one of fzt's users.
+	if work, err := exec.Command("go", "env", "GOWORK").Output(); err == nil && strings.TrimSpace(string(work)) != "" {
+		t.Skipf("the workspace %s builds fzt from source, not the version go.mod requires", strings.TrimSpace(string(work)))
+	}
 	mod, err := os.ReadFile("go.mod")
 	if err != nil {
 		t.Fatal(err)
