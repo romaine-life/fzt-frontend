@@ -3,7 +3,7 @@ module github.com/romaine-life/fzt-frontend
 go 1.26.1
 
 require (
-	forgejo.romaine.life/romaine-life/auth-client v0.1.3
+	forgejo.romaine.life/romaine-life/auth-client v0.1.4
 	github.com/romaine-life/fzt v0.2.126
 	gopkg.in/yaml.v3 v3.0.1
 )
