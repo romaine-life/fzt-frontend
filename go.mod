@@ -3,7 +3,7 @@ module github.com/romaine-life/fzt-frontend
 go 1.26.1
 
 require (
-	forgejo.romaine.life/romaine-life/auth-client v0.1.0
+	forgejo.romaine.life/romaine-life/auth-client v0.1.1
 	github.com/romaine-life/fzt v0.2.124
 	gopkg.in/yaml.v3 v3.0.1
 )
@@ -20,7 +20,7 @@ require (
 )
 
 require (
-	forgejo.romaine.life/romaine-life/netclient v0.1.1 // indirect
+	forgejo.romaine.life/romaine-life/netclient v0.1.2 // indirect
 	github.com/gdamore/encoding v1.0.1 // indirect
 	github.com/gdamore/tcell/v2 v2.13.10 // indirect
 	github.com/lucasb-eyer/go-colorful v1.3.0 // indirect
