@@ -454,11 +454,11 @@ func HandleCommandAction(s *core.State, item core.Item) string {
 		}
 		count, ver, err := SyncMenu(s.ConfigDir)
 		if err != nil {
-			s.SetTitle(err.Error(), 2)
+			s.SetTitle(Report("menu sync", err), 2)
 			return ""
 		}
 		s.MenuVersion = ver
-		s.SetTitle(fmt.Sprintf("synced %d items @ v%d", count, ver), 1)
+		s.SetTitle(fmt.Sprintf("menu synced: %d entries", count), 1)
 		return "synced"
 	case "add-after":
 		s.EditMode = "add-after"
@@ -493,12 +493,12 @@ func HandleCommandAction(s *core.State, item core.Item) string {
 		menu := core.SerializeTree(ctx)
 		version, err := SaveMenu(s.ConfigDir, menu, s.MenuVersion)
 		if err != nil {
-			s.SetTitle(err.Error(), 2)
+			s.SetTitle(Report("menu save", err), 2)
 			return ""
 		}
 		s.Dirty = false
 		s.MenuVersion = version
-		s.SetTitle(fmt.Sprintf("saved v%d", version), 1)
+		s.SetTitle("menu saved", 1)
 		return ""
 	case "update":
 		return "update"

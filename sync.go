@@ -50,24 +50,24 @@ func FetchTree(token, treeID string) ([]interface{}, int, string, error) {
 	url := fmt.Sprintf("%s/tree/%s", APIBase, treeID)
 	req, err := http.NewRequest("GET", url, nil)
 	if err != nil {
-		return nil, 0, "", err
+		return nil, 0, "", fail("the menu request couldn't be made", err)
 	}
 	req.Header.Set("Authorization", "Bearer "+token)
 
 	client := &http.Client{Timeout: 10 * time.Second}
 	resp, err := client.Do(req)
 	if err != nil {
-		return nil, 0, "", err
+		return nil, 0, "", fail("can't reach the menu service", err)
 	}
 	defer resp.Body.Close()
 
 	if resp.StatusCode != 200 {
-		return nil, 0, "", fmt.Errorf("API returned %d", resp.StatusCode)
+		return nil, 0, "", answered(resp.StatusCode)
 	}
 
 	body, err := io.ReadAll(resp.Body)
 	if err != nil {
-		return nil, 0, "", err
+		return nil, 0, "", fail("the menu service's answer was cut short", err)
 	}
 
 	var result struct {
@@ -76,7 +76,7 @@ func FetchTree(token, treeID string) ([]interface{}, int, string, error) {
 		UpdatedAt *string       `json:"updatedAt"`
 	}
 	if err := json.Unmarshal(body, &result); err != nil {
-		return nil, 0, "", err
+		return nil, 0, "", fail("the menu service's answer was unreadable", err)
 	}
 
 	updatedAt := ""
@@ -96,12 +96,12 @@ func SaveTree(token, treeID string, tree []interface{}, baseVersion int) (int, e
 	}
 	bodyBytes, err := json.Marshal(body)
 	if err != nil {
-		return 0, err
+		return 0, fail("the menu couldn't be sent", err)
 	}
 
 	req, err := http.NewRequest("PUT", url, bytes.NewReader(bodyBytes))
 	if err != nil {
-		return 0, err
+		return 0, fail("the menu request couldn't be made", err)
 	}
 	req.Header.Set("Authorization", "Bearer "+token)
 	req.Header.Set("Content-Type", "application/json")
@@ -109,27 +109,24 @@ func SaveTree(token, treeID string, tree []interface{}, baseVersion int) (int, e
 	client := &http.Client{Timeout: 10 * time.Second}
 	resp, err := client.Do(req)
 	if err != nil {
-		return 0, err
+		return 0, fail("can't reach the menu service", err)
 	}
 	defer resp.Body.Close()
 
 	respBody, err := io.ReadAll(resp.Body)
 	if err != nil {
-		return 0, err
+		return 0, fail("the menu service's answer was cut short", err)
 	}
 
-	if resp.StatusCode == 409 {
-		return 0, fmt.Errorf("conflict — sync first")
-	}
 	if resp.StatusCode != 200 {
-		return 0, fmt.Errorf("API returned %d", resp.StatusCode)
+		return 0, answered(resp.StatusCode)
 	}
 
 	var result struct {
 		Version int `json:"version"`
 	}
 	if err := json.Unmarshal(respBody, &result); err != nil {
-		return 0, err
+		return 0, fail("the menu service's answer was unreadable", err)
 	}
 	return result.Version, nil
 }
@@ -148,32 +145,32 @@ func SyncMenu(configDir string) (int, int, error) {
 	if tree, ok := workMachineTree(); ok {
 		doc, err := fetchWork(tree)
 		if err != nil {
-			return 0, 0, err
+			return 0, 0, fail("the menu didn't sync", err)
 		}
 		return writeMenuCache(configDir, doc.Tree, doc.Version)
 	}
 	token, err := ReadAuthToken()
 	if err != nil {
-		return 0, 0, err
+		return 0, 0, fail("the menu didn't sync", signInFailed(err))
 	}
 	sub, err := SubFromToken(token)
 	if err != nil {
-		return 0, 0, err
+		return 0, 0, fail("the menu didn't sync", fail("this PC's sign-in doesn't say whose menu it is", err))
 	}
 
 	menu, version, _, err := FetchTree(token, MenuTreeID(sub))
 	if err != nil {
-		return 0, 0, fmt.Errorf("API error: %w", err)
+		return 0, 0, fail("the menu didn't sync", err)
 	}
 
 	data, err := MenuToYAML(menu)
 	if err != nil {
-		return 0, 0, err
+		return 0, 0, fail("the menu didn't sync", fail("the menu couldn't be saved on this PC", err))
 	}
 
 	cacheFile := filepath.Join(configDir, "menu-cache.yaml")
 	if err := os.WriteFile(cacheFile, data, 0644); err != nil {
-		return 0, 0, fmt.Errorf("failed to write cache: %w", err)
+		return 0, 0, fail("the menu didn't sync", fail("the menu couldn't be saved on this PC", err))
 	}
 
 	versionFile := filepath.Join(configDir, ".menu-version")
@@ -188,23 +185,23 @@ func SaveMenu(configDir string, menu []interface{}, baseVersion int) (int, error
 	if tree, ok := workMachineTree(); ok {
 		version, err := saveWork(tree, menu, baseVersion)
 		if err != nil {
-			return 0, err
+			return 0, fail("the menu wasn't saved", err)
 		}
 		writeMenuCache(configDir, menu, version)
 		return version, nil
 	}
 	token, err := ReadAuthToken()
 	if err != nil {
-		return 0, err
+		return 0, fail("the menu wasn't saved", signInFailed(err))
 	}
 	sub, err := SubFromToken(token)
 	if err != nil {
-		return 0, err
+		return 0, fail("the menu wasn't saved", fail("this PC's sign-in doesn't say whose menu it is", err))
 	}
 
 	version, err := SaveTree(token, MenuTreeID(sub), menu, baseVersion)
 	if err != nil {
-		return 0, err
+		return 0, fail("the menu wasn't saved", err)
 	}
 
 	data, err := MenuToYAML(menu)
@@ -259,27 +256,27 @@ func yamlEntries(items []interface{}) []core.YAMLEntry {
 // CheckMenuStale reports whether the API has a newer menu than the local cache (or
 // there is no cache). Used by the tui's background sync check; it does not modify the
 // cache. A failure is returned, not read as "not stale", so the menu can say it
-// couldn't check: an *AuthError when signing in failed.
+// couldn't check (Said gives the words): an *AuthError under it when signing in failed.
 func CheckMenuStale(configDir string) (bool, error) {
 	if tree, ok := workMachineTree(); ok {
 		doc, err := fetchWork(tree)
 		if err != nil {
-			return false, fmt.Errorf("checking the menu: %w", err)
+			return false, fail("couldn't check for a newer menu", err)
 		}
 		return menuNewerThanCache(configDir, doc.UpdatedAt)
 	}
 	token, err := ReadAuthToken()
 	if err != nil {
-		return false, err
+		return false, fail("couldn't check for a newer menu", signInFailed(err))
 	}
 	sub, err := SubFromToken(token)
 	if err != nil {
-		return false, err
+		return false, fail("couldn't check for a newer menu", fail("this PC's sign-in doesn't say whose menu it is", err))
 	}
 
 	_, _, updatedAt, err := FetchTree(token, MenuTreeID(sub))
 	if err != nil {
-		return false, fmt.Errorf("checking the menu: %w", err)
+		return false, fail("couldn't check for a newer menu", err)
 	}
 	return menuNewerThanCache(configDir, updatedAt)
 }
@@ -291,7 +288,7 @@ func menuNewerThanCache(configDir, updatedAt string) (bool, error) {
 	}
 	serverTime, err := time.Parse(time.RFC3339Nano, updatedAt)
 	if err != nil {
-		return false, fmt.Errorf("checking the menu: unreadable updatedAt %q", updatedAt)
+		return false, fail("couldn't check for a newer menu", fail("the menu service's answer was unreadable", fmt.Errorf("updatedAt %q: %w", updatedAt, err)))
 	}
 
 	info, err := os.Stat(filepath.Join(configDir, "menu-cache.yaml"))

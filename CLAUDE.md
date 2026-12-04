@@ -148,6 +148,17 @@ curl -H "Authorization: Bearer $TOKEN" \
      https://fzt-frontend.home.romaine.life/fzt/tree/nelson-bookmarks
 ```
 
+## What a menu says when a sync fails
+
+The Go package's sync, save and sign-in errors are `Failure`s (`failure.go`, FZTF-5): what
+failed in words for the person at the screen, with the cause (a Go error, the HTTP status,
+auth-client's account of a sign-in) underneath. A status line shows `Said(err, ...)`, only
+those words: `the menu didn't sync: this PC couldn't sign in to the menu service: the
+sign-in service didn't answer`. The `:sync`, `:save` and `:validate` commands show it and
+pass the whole error to `OnFailure`, which the app hosting the menu sets to write its
+failure log (fzt-automate's). Their successes say `menu synced: 41 entries` and `menu
+saved`, without the tree's version number.
+
 ## Local dev
 
 ```sh

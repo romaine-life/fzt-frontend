@@ -41,7 +41,7 @@ func SubFromToken(token string) (string, error) {
 func HandleValidate(s *core.State) {
 	token, err := ReadAuthToken()
 	if err != nil {
-		s.SetTitle(err.Error(), 2)
+		s.SetTitle(Report("sign-in check", signInFailed(err)), 2)
 		return
 	}
 	c, _ := authclient.ParseClaims(token)
