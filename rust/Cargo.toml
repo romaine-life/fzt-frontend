@@ -1,0 +1,23 @@
+[package]
+name = "fzt-frontend"
+version = "0.1.0"
+edition = "2024"
+description = "fzt-frontend in Rust: the menu's sync and save against the menu service, its sign-in, and the words a failure is shown in, handed to the Rust fzt's loop as its frontend"
+license = "MIT"
+repository = "https://forgejo.romaine.life/ordos/fzt-frontend"
+publish = false
+
+[lib]
+name = "fzt_frontend"
+path = "src/lib.rs"
+
+[dependencies]
+fzt = { git = "https://forgejo.romaine.life/ordos/fzt", tag = "v0.2.136", default-features = false }
+auth-client = { git = "https://forgejo.romaine.life/ordos/auth-client", tag = "v0.1.11" }
+netclient = { git = "https://forgejo.romaine.life/ordos/netclient", tag = "v0.1.10" }
+gotime = { git = "https://forgejo.romaine.life/ordos/gotime", tag = "v0.1.7" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[dev-dependencies]
+# The comparison's menu files are read back with the fzt loader the menu opens with.

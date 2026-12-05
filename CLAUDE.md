@@ -148,6 +148,29 @@ curl -H "Authorization: Bearer $TOKEN" \
      https://fzt-frontend.home.romaine.life/fzt/tree/nelson-bookmarks
 ```
 
+## The Rust crate (`rust/`, ATT-139)
+
+The Go package's menu half in Rust, for the Rust fzt's loop (fzt-terminal's `fzt` and
+fzt-automate in Rust): `fzt_frontend::sync` (fetch and save a tree, the menu synced into
+`menu-cache.yaml` and `.menu-version`, the check for a newer menu), `credential` (the
+machine's OpenBao sign-in through auth-client), `workmachine` (a work machine's menu in
+git) and `failure` (`Failure`, `said`, `report`, `set_on_failure`: the same words). The `:`
+palette itself is the Rust fzt's (`fzt::palette`). `fzt_frontend::frontend()` is what an app
+puts in `fzt::state::Config::frontend`: the palette's sync, save, validate and unload, and
+the background check, as the Go loop called this package. A workspace from the root
+`Cargo.toml`, as fzt's; apps take it by git tag.
+
+The Go package stays beside it while Go apps still draw menus through fzt-terminal's Go
+`tui` (at-claude, guitar-tabs, gvoice-tui, ozzy-mari-extravaganza, recorder); it goes when
+the last of them moves to Rust.
+
+`compare_test.go` records the Go's answers (`FZT_FRONTEND_RECORD=1 go test -run
+TestRecordForRust` writes `rust/tests/data/cases.json`) and `rust/tests/compare.rs` replays
+them: 400 generated menus whose cache loads the same through fzt's loader, the service's
+answers as read, the screen's words for each HTTP status and sign-in failure, a save's JSON
+and a work machine's tree file, and the newer-menu check. The cache is YAML written with
+every string double-quoted, where yaml.v3 picks plain or quoted; fzt reads both the same.
+
 ## What a menu says when a sync fails
 
 The Go package's sync, save and sign-in errors are `Failure`s (`failure.go`, FZTF-5): what

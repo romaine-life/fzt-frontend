@@ -1,0 +1,11 @@
+D:\repos\fzt-frontend\.claude\worktrees\att-139-rust\target\debug\build\url/c8daf6fb656df693\out\url-c8daf6fb656df693.d: C:\Users\Nelson\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\url-2.5.9\src\lib.rs C:\Users\Nelson\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\url-2.5.9\src\host.rs C:\Users\Nelson\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\url-2.5.9\src\origin.rs C:\Users\Nelson\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\url-2.5.9\src\parser.rs C:\Users\Nelson\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\url-2.5.9\src\path_segments.rs C:\Users\Nelson\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\url-2.5.9\src\slicing.rs C:\Users\Nelson\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\url-2.5.9\src\quirks.rs
+
+D:\repos\fzt-frontend\.claude\worktrees\att-139-rust\target\debug\build\url/c8daf6fb656df693\out\liburl-c8daf6fb656df693.rmeta: C:\Users\Nelson\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\url-2.5.9\src\lib.rs C:\Users\Nelson\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\url-2.5.9\src\host.rs C:\Users\Nelson\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\url-2.5.9\src\origin.rs C:\Users\Nelson\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\url-2.5.9\src\parser.rs C:\Users\Nelson\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\url-2.5.9\src\path_segments.rs C:\Users\Nelson\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\url-2.5.9\src\slicing.rs C:\Users\Nelson\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\url-2.5.9\src\quirks.rs
+
+C:\Users\Nelson\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\url-2.5.9\src\lib.rs:
+C:\Users\Nelson\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\url-2.5.9\src\host.rs:
+C:\Users\Nelson\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\url-2.5.9\src\origin.rs:
+C:\Users\Nelson\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\url-2.5.9\src\parser.rs:
+C:\Users\Nelson\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\url-2.5.9\src\path_segments.rs:
+C:\Users\Nelson\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\url-2.5.9\src\slicing.rs:
+C:\Users\Nelson\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\url-2.5.9\src\quirks.rs:

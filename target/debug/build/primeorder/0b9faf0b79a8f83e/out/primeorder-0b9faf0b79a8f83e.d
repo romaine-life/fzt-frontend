@@ -1,0 +1,10 @@
+D:\repos\fzt-frontend\.claude\worktrees\att-139-rust\target\debug\build\primeorder/0b9faf0b79a8f83e\out\primeorder-0b9faf0b79a8f83e.d: C:\Users\Nelson\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\primeorder-0.13.6\src\lib.rs C:\Users\Nelson\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\primeorder-0.13.6\src\point_arithmetic.rs C:\Users\Nelson\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\primeorder-0.13.6\src\affine.rs C:\Users\Nelson\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\primeorder-0.13.6\src\field.rs C:\Users\Nelson\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\primeorder-0.13.6\src\projective.rs C:\Users\Nelson\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\primeorder-0.13.6\src\../README.md
+
+D:\repos\fzt-frontend\.claude\worktrees\att-139-rust\target\debug\build\primeorder/0b9faf0b79a8f83e\out\libprimeorder-0b9faf0b79a8f83e.rmeta: C:\Users\Nelson\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\primeorder-0.13.6\src\lib.rs C:\Users\Nelson\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\primeorder-0.13.6\src\point_arithmetic.rs C:\Users\Nelson\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\primeorder-0.13.6\src\affine.rs C:\Users\Nelson\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\primeorder-0.13.6\src\field.rs C:\Users\Nelson\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\primeorder-0.13.6\src\projective.rs C:\Users\Nelson\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\primeorder-0.13.6\src\../README.md
+
+C:\Users\Nelson\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\primeorder-0.13.6\src\lib.rs:
+C:\Users\Nelson\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\primeorder-0.13.6\src\point_arithmetic.rs:
+C:\Users\Nelson\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\primeorder-0.13.6\src\affine.rs:
+C:\Users\Nelson\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\primeorder-0.13.6\src\field.rs:
+C:\Users\Nelson\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\primeorder-0.13.6\src\projective.rs:
+C:\Users\Nelson\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\primeorder-0.13.6\src\../README.md:
