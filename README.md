@@ -1,9 +1,13 @@
 # fzt-frontend
 
+> A library of [ordos](https://forgejo.romaine.life/ordos/ordos): ordos is its first consumer,
+> and what ordos needs decides a change here. Repositories outside ordos use it too, from
+> `forgejo.romaine.life/ordos/fzt-frontend`; what they need comes second.
+
 Canonical menu and bookmark tree API, home-only at
 <https://fzt-frontend.home.romaine.life>. Work: [FORGEJO-6](https://openproject.home.romaine.life/wp/FORGEJO-6),
 service project [FZTF](https://openproject.home.romaine.life/projects/FZTF).
-The Go module keeps its github.com/romaine-life/fzt-frontend import path;
+The Go module keeps its forgejo.romaine.life/ordos/fzt-frontend import path;
 Forgejo is the repository and release authority, and GitHub is a push mirror.
 
 The backend verifies two kinds of token. Browsers present auth.romaine.life JWTs,
@@ -26,7 +30,7 @@ Optimistic versions, push-race retries and menu invariants remain enforced.
 ## Deploy and publish
 
 After merging a green PR, the Forgejo CI builds and smoke-tests the real image,
-publishes it under forgejo.romaine.life/romaine-life/fzt-frontend with the next
+publishes it under forgejo.romaine.life/ordos/fzt-frontend with the next
 v0.1.N tag, and cuts the module release. `k8s/deployment.yaml` pins the tested
 release by tag and digest. The same run opens a PR moving the pin to the new tag, with the
 digest the registry holds for it, and has Forgejo merge it

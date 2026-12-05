@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"time"
 
-	authclient "forgejo.romaine.life/romaine-life/auth-client"
-	"github.com/romaine-life/fzt/core"
+	authclient "forgejo.romaine.life/ordos/auth-client"
+	"forgejo.romaine.life/ordos/fzt/core"
 )
 
 // A home machine signs in to the tree store with a token OpenBao signs for its device

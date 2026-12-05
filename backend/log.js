@@ -1,4 +1,4 @@
-// The backend's log: the estate's one log line (romaine-life/logline, AHT-204) on stdout,
+// The backend's log: the estate's one log line (ordos/logline, AHT-204) on stdout,
 // which the home cluster ships.
 //
 //   2026-11-26T14:02:11.408-08:00 pid=1 info request method=GET path=/fzt/tree/nelson-menu status=200 ms=12 caller="home device=mac"
@@ -7,7 +7,7 @@
 // error, a request path, a token's claims) goes through `outside` or `errorText`, which mask
 // what looks like a credential and cap it. A token, cookie or Authorization value is never
 // passed to the log at all.
-import { Logger, redact } from '@romaine-life/logline';
+import { Logger, redact } from '@ordos/logline';
 
 const stdout = Logger.stream(process.stdout);
 

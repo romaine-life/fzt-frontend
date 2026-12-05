@@ -2,7 +2,7 @@
 // command palette mechanics, frontend identity, and action routing.
 //
 // Every tool that wants to be an "fzt app" imports this package alongside
-// the fzt engine (github.com/romaine-life/fzt/core).
+// the fzt engine (forgejo.romaine.life/ordos/fzt/core).
 package frontend
 
 import (
@@ -11,7 +11,7 @@ import (
 	"path/filepath"
 	"runtime/debug"
 
-	"github.com/romaine-life/fzt/core"
+	"forgejo.romaine.life/ordos/fzt/core"
 )
 
 // EngineVersion is the fzt engine version this build was compiled against, as the Go
@@ -24,7 +24,7 @@ func engineVersion() string {
 		return "dev"
 	}
 	for _, m := range info.Deps {
-		if m.Path != "github.com/romaine-life/fzt" {
+		if m.Path != "forgejo.romaine.life/ordos/fzt" {
 			continue
 		}
 		if m.Replace != nil {
@@ -500,8 +500,6 @@ func HandleCommandAction(s *core.State, item core.Item) string {
 		s.MenuVersion = version
 		s.SetTitle("menu saved", 1)
 		return ""
-	case "update":
-		return "update"
 	}
 
 	for _, cmd := range s.FrontendCommands {
@@ -532,15 +530,6 @@ func ApplyConfig(s *core.State, cfg core.Config) {
 	}
 	if cfg.InitialDisplay != "" {
 		s.IdentityLabel = cfg.InitialDisplay
-	}
-	if cfg.UpdateRepo != "" {
-		s.UpdateRepo = cfg.UpdateRepo
-	}
-	if cfg.UpdateAssetPrefix != "" {
-		s.UpdateAssetPrefix = cfg.UpdateAssetPrefix
-	}
-	if cfg.UpdateBinaryName != "" {
-		s.UpdateBinaryName = cfg.UpdateBinaryName
 	}
 	s.HidePalette = cfg.HidePalette
 }

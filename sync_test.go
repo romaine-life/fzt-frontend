@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"testing"
 
-	"github.com/romaine-life/fzt/core"
+	"forgejo.romaine.life/ordos/fzt/core"
 )
 
 // The cache MenuToYAML writes must load back through fzt's LoadYAML with every

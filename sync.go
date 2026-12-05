@@ -11,7 +11,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/romaine-life/fzt/core"
+	"forgejo.romaine.life/ordos/fzt/core"
 	"gopkg.in/yaml.v3"
 )
 

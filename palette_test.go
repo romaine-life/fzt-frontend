@@ -3,7 +3,7 @@ package frontend
 import (
 	"testing"
 
-	"github.com/romaine-life/fzt/core"
+	"forgejo.romaine.life/ordos/fzt/core"
 )
 
 // Every row of the `:` palette is marked as the palette's (a host routes it to

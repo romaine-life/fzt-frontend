@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import express from 'express';
-import { parse } from '@romaine-life/logline';
+import { parse } from '@ordos/logline';
 import { errorText, log, outside, OUTSIDE_LIMIT, requestLog } from './log.js';
 import { createFztFrontendRoutes } from './routes/app.js';
 

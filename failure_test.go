@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	authclient "forgejo.romaine.life/romaine-life/auth-client"
-	"github.com/romaine-life/fzt/core"
+	authclient "forgejo.romaine.life/ordos/auth-client"
+	"forgejo.romaine.life/ordos/fzt/core"
 )
 
 // leaked is text that is never the person's: Go and transport error chains, the

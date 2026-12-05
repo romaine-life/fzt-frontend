@@ -1,6 +1,6 @@
 package frontend
 
-import "github.com/romaine-life/fzt/core"
+import "forgejo.romaine.life/ordos/fzt/core"
 
 // tagModeDesc is the `tags` palette row's description: the current setting.
 func tagModeDesc(on bool) string {

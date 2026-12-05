@@ -1,7 +1,9 @@
-forgejo.romaine.life/romaine-life/auth-client v0.1.9 h1:Fk9rnDaXrqDa8mE6h2BSK6lqzxowmz3Qk8rPbbMWtRk=
-forgejo.romaine.life/romaine-life/auth-client v0.1.9/go.mod h1:O2LrtQycj3RbQa9bcYNcD97499kakokzq6U7h7ZCfeE=
-forgejo.romaine.life/romaine-life/netclient v0.1.2 h1:fftF7ok2udzLffgAbDJbH6T2ZOt9fU2khj+E8W3LeM0=
-forgejo.romaine.life/romaine-life/netclient v0.1.2/go.mod h1:kBy//rRAWIAPqiZIlO2yjVmu0fLRU7D/HU3olHbGRkI=
+forgejo.romaine.life/ordos/auth-client v0.1.11 h1:luk9fRkXTbCEGDlSyOECTMRJTzq4wQPiyIQiT6xWm7E=
+forgejo.romaine.life/ordos/auth-client v0.1.11/go.mod h1:tFLy8G6CeUADo+gj5E8DORyJC1pwr/OTaXlOY4/IYaY=
+forgejo.romaine.life/ordos/fzt v0.2.134 h1:DDajp3DneY5Q56mzVo/eSlsiH2vFXxo1VDUVdWj7CUM=
+forgejo.romaine.life/ordos/fzt v0.2.134/go.mod h1:SHu4LzT83H1XX/jTiA1dmXIvC1TPnbw5IsY2k5DruyY=
+forgejo.romaine.life/ordos/netclient v0.1.8 h1:7hq/hmX6U+ToQ9VpXC/NCKcrIdlW/dwXOwnb/6ZL0Sk=
+forgejo.romaine.life/ordos/netclient v0.1.8/go.mod h1:d3K1DYrHCyfyBMrhUV5hJvEAekpS631Lii8e1v9BMyc=
 github.com/99designs/go-keychain v0.0.0-20191008050251-8e49817e8af4 h1:/vQbFIOMbk2FiG/kXiLl8BRyzTWDw7gX/Hz7Dd5eDMs=
 github.com/99designs/go-keychain v0.0.0-20191008050251-8e49817e8af4/go.mod h1:hN7oaIRCjzsZ2dE+yG5k+rsdt3qcwykqK6HVGcKwsw4=
 github.com/99designs/keyring v1.2.2 h1:pZd3neh/EmUzWONb35LxQfvuY7kiSXAq3HQd97+XBn0=
@@ -34,8 +36,6 @@ github.com/pmezard/go-difflib v1.0.0 h1:4DBwDE0NGyQoBHbLQYPwSUPoCMWR5BEzIk/f1lZb
 github.com/pmezard/go-difflib v1.0.0/go.mod h1:iKH77koFhYxTK1pcRnkKkqfTogsbg7gZNVY4sRDYZ/4=
 github.com/rivo/uniseg v0.4.7 h1:WUdvkW8uEhrYfLC4ZzdpI2ztxP1I582+49Oc5Mq64VQ=
 github.com/rivo/uniseg v0.4.7/go.mod h1:FN3SvrM+Zdj16jyLfmOkMNblXMcoc8DfTHruCPUcx88=
-github.com/romaine-life/fzt v0.2.133 h1:JPqeQw8KGq99k23LSNr3nJi/u1VO2fqxl0LL+dS5mdc=
-github.com/romaine-life/fzt v0.2.133/go.mod h1:jt2ld8HxIBYAcLxpmZe1DFZr/KCoCxEOR2g6bXBCy0I=
 github.com/stretchr/objx v0.1.0/go.mod h1:HFkY916IF+rwdDfMAkV7OtwuqBVzrE8GR6GFx+wExME=
 github.com/stretchr/objx v0.3.0 h1:NGXK3lHquSN08v5vWalVI/L8XU9hdzE/G6xsrze47As=
 github.com/stretchr/objx v0.3.0/go.mod h1:qt09Ya8vawLte6SNmTgCsAVtYtaKzEcn8ATUoHMkEqE=

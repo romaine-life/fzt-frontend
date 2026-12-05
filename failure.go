@@ -13,7 +13,7 @@ import (
 	"net/http"
 	"strings"
 
-	authclient "forgejo.romaine.life/romaine-life/auth-client"
+	authclient "forgejo.romaine.life/ordos/auth-client"
 )
 
 // Failure is an error as the person at the screen reads it: Said, in this package's

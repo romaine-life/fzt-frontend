@@ -22,9 +22,14 @@ func TestEngineVersionIsTheRequiredFzt(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	want := regexp.MustCompile(`(?m)^\s*(?:require\s+)?github\.com/romaine-life/fzt\s+(v\S+)`).FindSubmatch(mod)
+	// A replace builds fzt from a folder, which has no version either: the join's LOCAL
+	// ONLY replace of fzt's join branch (ATT-55) until it was tagged.
+	if regexp.MustCompile(`(?m)^\s*replace\s+forgejo\.romaine\.life/ordos/fzt\s+=>`).Match(mod) {
+		t.Skip("go.mod replaces fzt with a folder, which builds with no version")
+	}
+	want := regexp.MustCompile(`(?m)^\s*(?:require\s+)?forgejo\.romaine\.life/ordos/fzt\s+(v\S+)`).FindSubmatch(mod)
 	if want == nil {
-		t.Fatal("go.mod requires no github.com/romaine-life/fzt")
+		t.Fatal("go.mod requires no forgejo.romaine.life/ordos/fzt")
 	}
 	bin := filepath.Join(t.TempDir(), "engineversion.exe")
 	if out, err := exec.Command("go", "build", "-o", bin, "testdata/engineversion.go").CombinedOutput(); err != nil {

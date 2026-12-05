@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
-	authclient "forgejo.romaine.life/romaine-life/auth-client"
-	"github.com/romaine-life/fzt/core"
+	authclient "forgejo.romaine.life/ordos/auth-client"
+	"forgejo.romaine.life/ordos/fzt/core"
 )
 
 func machineJWT(claims map[string]any) string {

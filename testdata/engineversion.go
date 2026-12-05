@@ -4,7 +4,7 @@ package main
 import (
 	"fmt"
 
-	frontend "github.com/romaine-life/fzt-frontend"
+	frontend "forgejo.romaine.life/ordos/fzt-frontend"
 )
 
 func main() { fmt.Print(frontend.EngineVersion) }
