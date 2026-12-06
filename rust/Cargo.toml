@@ -1,6 +1,6 @@
 [package]
 name = "fzt-frontend"
-version = "0.1.121"
+version = "0.1.122"
 edition = "2024"
 description = "fzt-frontend in Rust: the menu's sync and save against the menu service, its sign-in, and the words a failure is shown in, handed to the Rust fzt's loop as its frontend"
 license = "MIT"
