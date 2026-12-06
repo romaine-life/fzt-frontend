@@ -163,13 +163,6 @@ the background check, as the Go loop called this package. A workspace from the r
 The Go package went with [ORD-50](https://openproject.home.romaine.life/wp/ORD-50), once
 no Go program imported it; v0.1.119 is the last tag with it.
 
-`compare_test.go` at that tag recorded the Go's answers (`FZT_FRONTEND_RECORD=1 go test -run
-TestRecordForRust` writes `rust/tests/data/cases.json`) and `rust/tests/compare.rs` replays
-them: 400 generated menus whose cache loads the same through fzt's loader, the service's
-answers as read, the screen's words for each HTTP status and sign-in failure, a save's JSON
-and a work machine's tree file, and the newer-menu check. The cache is YAML written with
-every string double-quoted, where yaml.v3 picks plain or quoted; fzt reads both the same.
-
 ## What a menu says when a sync fails
 
 The sync, save and sign-in errors are `Failure`s (`rust/src/failure.rs`, FZTF-5): what
