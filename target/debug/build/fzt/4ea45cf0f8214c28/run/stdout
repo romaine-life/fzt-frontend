@@ -1,2 +1,0 @@
-cargo:rustc-env=FZT_ENGINE_VERSION=v0.2.136
-cargo:rerun-if-changed=build.rs

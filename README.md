@@ -7,7 +7,7 @@
 Canonical menu and bookmark tree API, home-only at
 <https://fzt-frontend.home.romaine.life>. Work: [FORGEJO-6](https://openproject.home.romaine.life/wp/FORGEJO-6),
 service project [FZTF](https://openproject.home.romaine.life/projects/FZTF).
-The Go module keeps its forgejo.romaine.life/ordos/fzt-frontend import path;
+The Rust crate (`rust/`) is taken by git tag from forgejo.romaine.life/ordos/fzt-frontend;
 Forgejo is the repository and release authority, and GitHub is a push mirror.
 
 The backend verifies two kinds of token. Browsers present auth.romaine.life JWTs,
@@ -69,7 +69,7 @@ anywhere (BAO-15).
 Use a local git store with STORE_REPO and STORE_DIR. For SSH, also set
 STORE_DEPLOY_KEY_FILE to an authorized key; the checked-in host pin is mandatory.
 Set PORT if needed. backend/server.js starts the service; npm test in backend
-runs the store tests. CI runs Go vet/tests, the no-HS256 guard, backend tests,
+runs the store tests. CI runs the Rust tests, the no-HS256 guard, backend tests,
 and the container build/smoke gate on the home runners.
 
 ## Retiring AKS (FORGEJO-6)

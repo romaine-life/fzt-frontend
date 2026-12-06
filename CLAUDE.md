@@ -6,11 +6,11 @@ ecosystem reads from and writes to.
 
 ## CI and releases
 
-CI comes from pipeline-templates' suites (its `fleet.json` entry): Go tests on Windows, the
+CI comes from pipeline-templates' suites (its topics): Rust tests on Linux and Windows, the
 backend's tests and HS256 guard (`npm run lint`), the k8s/ manifests, and on a PR the image
 built and run with `--self-test`. `pull-request check` runs the same checks locally, except the image,
-which the PR builds. Each merge that changes the Go module, the backend or the Dockerfile
-releases v0.1.N: the module's tag and source, the image under the same tag, and the pin PR.
+which the PR builds. Each merge that changes the crate, the backend or the Dockerfile
+releases v0.1.N: the tag and source, the image under the same tag, and the pin PR.
 
 ## Where this fits
 
@@ -160,11 +160,10 @@ puts in `fzt::state::Config::frontend`: the palette's sync, save, validate and u
 the background check, as the Go loop called this package. A workspace from the root
 `Cargo.toml`, as fzt's; apps take it by git tag.
 
-The Go package stays beside it while Go apps still draw menus through fzt-terminal's Go
-`tui` (at-claude, guitar-tabs, gvoice-tui, ozzy-mari-extravaganza, recorder); it goes when
-the last of them moves to Rust.
+The Go package went with [ORD-50](https://openproject.home.romaine.life/wp/ORD-50), once
+no Go program imported it; v0.1.119 is the last tag with it.
 
-`compare_test.go` records the Go's answers (`FZT_FRONTEND_RECORD=1 go test -run
+`compare_test.go` at that tag recorded the Go's answers (`FZT_FRONTEND_RECORD=1 go test -run
 TestRecordForRust` writes `rust/tests/data/cases.json`) and `rust/tests/compare.rs` replays
 them: 400 generated menus whose cache loads the same through fzt's loader, the service's
 answers as read, the screen's words for each HTTP status and sign-in failure, a save's JSON
@@ -173,12 +172,12 @@ every string double-quoted, where yaml.v3 picks plain or quoted; fzt reads both 
 
 ## What a menu says when a sync fails
 
-The Go package's sync, save and sign-in errors are `Failure`s (`failure.go`, FZTF-5): what
-failed in words for the person at the screen, with the cause (a Go error, the HTTP status,
-auth-client's account of a sign-in) underneath. A status line shows `Said(err, ...)`, only
+The sync, save and sign-in errors are `Failure`s (`rust/src/failure.rs`, FZTF-5): what
+failed in words for the person at the screen, with the cause (the error that caused it, the HTTP
+status, auth-client's account of a sign-in) underneath. A status line shows `said(err, ...)`, only
 those words: `the menu didn't sync: this PC couldn't sign in to the menu service: the
 sign-in service didn't answer`. The `:sync`, `:save` and `:validate` commands show it and
-pass the whole error to `OnFailure`, which the app hosting the menu sets to write its
+pass the whole error to the hook `set_on_failure` sets, which the app hosting the menu sets to write its
 failure log (fzt-automate's). Their successes say `menu synced: 41 entries` and `menu
 saved`, without the tree's version number.
 
@@ -192,7 +191,5 @@ PORT=3000 node server.js
 # Token verification fetches each issuer's keys over HTTP, on the first token it signs.
 ```
 
-Frontend dev (Go-WASM fzt terminal): see `fzt-terminal/CLAUDE.md` for
-the keyboard model and rendering pipeline; this repo only ships the
-backend Go process (cmd/wasm/main.go is the WASM bridge that
-`my-homepage` and others embed).
+Frontend dev: see `fzt-terminal/CLAUDE.md` for the keyboard model and
+rendering pipeline; this repo ships the backend and the Rust crate.
