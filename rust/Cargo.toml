@@ -18,6 +18,3 @@ netclient = { git = "https://forgejo.romaine.life/ix/netclient" }
 gotime = { git = "https://forgejo.romaine.life/ix/gotime" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-
-[dev-dependencies]
-# The comparison's menu files are read back with the fzt loader the menu opens with.
