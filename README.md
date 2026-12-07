@@ -1,7 +1,7 @@
 # fzt-frontend
 
-> A library of [ordos](https://forgejo.romaine.life/ordos/ordos): ordos is its first consumer,
-> and what ordos needs decides a change here. Repositories outside ordos use it too, from
+> A library of [ix](https://forgejo.romaine.life/ordos/ordos): ix is its first consumer,
+> and what ix needs decides a change here. Repositories outside ix use it too, from
 > `forgejo.romaine.life/ordos/fzt-frontend`; what they need comes second.
 
 Canonical menu and bookmark tree API, home-only at
