@@ -30,7 +30,7 @@ spec:
       containers:
         - name: fzt-frontend
           # The release is built and tested by .forgejo/workflows/ci.yml; no mutable tag.
-          image: forgejo.romaine.life/ordos/fzt-frontend:v0.1.124@sha256:7f9a5febeb2b5ed28c43ba3ab3833c6386c5af1abe992f20a730db6327636d68
+          image: forgejo.romaine.life/romaine-life/fzt-frontend:v0.1.125@sha256:4457de015e69b47ab1bde1d9862eddf3680359b862c5be2ae8f773a58109f567
           env:
             - name: PORT
               value: "3000"
