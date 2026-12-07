@@ -1,13 +1,12 @@
 # fzt-frontend
 
-> A library of [ordos](https://forgejo.romaine.life/ordos/ordos): ordos is its first consumer,
-> and what ordos needs decides a change here. Repositories outside ordos use it too, from
-> `forgejo.romaine.life/ordos/fzt-frontend`; what they need comes second.
-
 Canonical menu and bookmark tree API, home-only at
 <https://fzt-frontend.home.romaine.life>. Work: [FORGEJO-6](https://openproject.home.romaine.life/wp/FORGEJO-6),
 service project [FZTF](https://openproject.home.romaine.life/projects/FZTF).
-The Rust crate (`rust/`) is taken by git tag from forgejo.romaine.life/ordos/fzt-frontend;
+It is a cluster service outside ordos's world (kb world-members-no-cluster-images,
+[ORD-81](https://openproject.home.romaine.life/wp/ORD-81)); the menu's client half, the
+Rust crate this repository held as `rust/` until then, is fzt-automate's `frontend`
+module ([ORD-80](https://openproject.home.romaine.life/wp/ORD-80)).
 Forgejo is the repository and release authority, and GitHub is a push mirror.
 
 The backend verifies two kinds of token. Browsers present auth.romaine.life JWTs,
@@ -30,8 +29,8 @@ Optimistic versions, push-race retries and menu invariants remain enforced.
 ## Deploy and publish
 
 After merging a green PR, the Forgejo CI builds and smoke-tests the real image,
-publishes it under forgejo.romaine.life/ordos/fzt-frontend with the next
-v0.1.N tag, and cuts the module release. `k8s/deployment.yaml` pins the tested
+publishes it under forgejo.romaine.life/romaine-life/fzt-frontend with the next
+v0.1.N tag. `k8s/deployment.yaml` pins the tested
 release by tag and digest. The same run opens a PR moving the pin to the new tag, with the
 digest the registry holds for it, and has Forgejo merge it
 once its checks pass, so a release deploys itself (auth's pattern); it pushes with a
@@ -69,7 +68,7 @@ anywhere (BAO-15).
 Use a local git store with STORE_REPO and STORE_DIR. For SSH, also set
 STORE_DEPLOY_KEY_FILE to an authorized key; the checked-in host pin is mandatory.
 Set PORT if needed. backend/server.js starts the service; npm test in backend
-runs the store tests. CI runs the Rust tests, the no-HS256 guard, backend tests,
+runs the store tests. CI runs the no-HS256 guard, backend tests,
 and the container build/smoke gate on the home runners.
 
 ## Retiring AKS (FORGEJO-6)
