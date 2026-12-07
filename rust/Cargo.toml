@@ -12,10 +12,10 @@ name = "fzt_frontend"
 path = "src/lib.rs"
 
 [dependencies]
-fzt = { git = "https://forgejo.romaine.life/ordos/fzt", default-features = false }
-auth-client = { git = "https://forgejo.romaine.life/ordos/auth-client" }
-netclient = { git = "https://forgejo.romaine.life/ordos/netclient" }
-gotime = { git = "https://forgejo.romaine.life/ordos/gotime" }
+fzt = { git = "https://forgejo.romaine.life/ix/fzt", default-features = false }
+auth-client = { git = "https://forgejo.romaine.life/ix/auth-client" }
+netclient = { git = "https://forgejo.romaine.life/ix/netclient" }
+gotime = { git = "https://forgejo.romaine.life/ix/gotime" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 

@@ -1,6 +1,6 @@
 # fzt-frontend
 
-> A library of [ordos](https://forgejo.romaine.life/ordos/ordos): ordos is its first consumer,
+> A library of [ordos](https://forgejo.romaine.life/ix/ix): ordos is its first consumer,
 > and what ordos needs decides a change here. Repositories outside ordos use it too, from
 > `forgejo.romaine.life/ordos/fzt-frontend`; what they need comes second.
 
