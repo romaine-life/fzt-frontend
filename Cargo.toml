@@ -1,6 +1,0 @@
-# The Rust fzt-frontend (rust/) as a workspace from the repository root, where CI and Cargo
-# git dependencies look, as fzt and logline have it. The Go module beside it stays for the
-# Go apps that still draw fzt menus (through fzt-terminal's tui) until they move to Rust.
-[workspace]
-members = ["rust"]
-resolver = "3"

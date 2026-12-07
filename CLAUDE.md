@@ -6,11 +6,11 @@ ecosystem reads from and writes to.
 
 ## CI and releases
 
-CI comes from pipeline-templates' suites (its topics): Rust tests on Linux and Windows, the
-backend's tests and HS256 guard (`npm run lint`), the k8s/ manifests, and on a PR the image
-built and run with `--self-test`. `pull-request check` runs the same checks locally, except the image,
-which the PR builds. Each merge that changes the crate, the backend or the Dockerfile
-releases v0.1.N: the tag and source, the image under the same tag, and the pin PR.
+CI comes from pipeline-templates' suites (its topics): the backend's tests and HS256 guard
+(`npm run lint`), the k8s/ manifests, and on a PR the image built and run with
+`--self-test`. `pull-request check` runs the same checks locally, except the image, which
+the PR builds. Each merge that changes the backend or the Dockerfile releases v0.1.N: the
+tag, the image under the same tag, and the pin PR.
 
 ## Where this fits
 
@@ -148,31 +148,14 @@ curl -H "Authorization: Bearer $TOKEN" \
      https://fzt-frontend.home.romaine.life/fzt/tree/nelson-bookmarks
 ```
 
-## The Rust crate (`rust/`, ATT-139)
+## The menu's client
 
-The Go package's menu half in Rust, for the Rust fzt's loop (fzt-terminal's `fzt` and
-fzt-automate in Rust): `fzt_frontend::sync` (fetch and save a tree, the menu synced into
-`menu-cache.yaml` and `.menu-version`, the check for a newer menu), `credential` (the
-machine's OpenBao sign-in through auth-client), `workmachine` (a work machine's menu in
-git) and `failure` (`Failure`, `said`, `report`, `set_on_failure`: the same words). The `:`
-palette itself is the Rust fzt's (`fzt::palette`). `fzt_frontend::frontend()` is what an app
-puts in `fzt::state::Config::frontend`: the palette's sync, save, validate and unload, and
-the background check, as the Go loop called this package. A workspace from the root
-`Cargo.toml`, as fzt's; apps take it by git tag.
-
-The Go package went with [ORD-50](https://openproject.home.romaine.life/wp/ORD-50), once
-no Go program imported it; v0.1.119 is the last tag with it.
-
-## What a menu says when a sync fails
-
-The sync, save and sign-in errors are `Failure`s (`rust/src/failure.rs`, FZTF-5): what
-failed in words for the person at the screen, with the cause (the error that caused it, the HTTP
-status, auth-client's account of a sign-in) underneath. A status line shows `said(err, ...)`, only
-those words: `the menu didn't sync: this PC couldn't sign in to the menu service: the
-sign-in service didn't answer`. The `:sync`, `:save` and `:validate` commands show it and
-pass the whole error to the hook `set_on_failure` sets, which the app hosting the menu sets to write its
-failure log (fzt-automate's). Their successes say `menu synced: 41 entries` and `menu
-saved`, without the tree's version number.
+The Rust half that talks to this service (the menu's sync and save into `menu-cache.yaml`,
+the machine's OpenBao sign-in, a work machine's menu in git, and the words a failed sync is
+shown in) was this repository's `rust/` crate (ATT-139) until fzt-automate, its one user,
+took it in as its `frontend` module, with the Go package's recorded answers
+([ORD-80](https://openproject.home.romaine.life/wp/ORD-80)). This repository is the
+service alone, outside ordos's world ([ORD-81](https://openproject.home.romaine.life/wp/ORD-81)).
 
 ## Local dev
 
@@ -185,4 +168,4 @@ PORT=3000 node server.js
 ```
 
 Frontend dev: see `fzt-terminal/CLAUDE.md` for the keyboard model and
-rendering pipeline; this repo ships the backend and the Rust crate.
+rendering pipeline; this repo ships the backend.
