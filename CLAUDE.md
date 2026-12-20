@@ -66,7 +66,7 @@ It signs in people only: a token with `role` outside `{admin, user}` is rejected
 and a `service`, `purpose` or `device` token is refused (401).
 Home machines present ES256 tokens OpenBao signs for role `fzt-frontend` (audience
 `fzt-frontend`, issuer `https://bao.home.romaine.life/v1/identity/oidc`, from
-`romaine-auth home-token --role fzt-frontend`), checked against OpenBao's published keys
+`genesis bao token fzt-frontend -- <command>`), checked against OpenBao's published keys
 alone, so a machine request has no cloud in its path. The legacy HS256 shared-secret
 path was removed in the auth.romaine.life migration — there is no fallback
 (see `scripts/check-no-hs256.mjs`, the CI guard against reintroduction).
