@@ -64,10 +64,7 @@ too: it tries again until then. While it doesn't answer, saves fail, reads fail 
 nothing is lost. Today OpenBao answers there. Should it sleep one day while ix leads, ix has to
 answer at that name for this pod as well: `auth/kubernetes/login` for the role
 `forgejo-start-page`, and `identity/oidc/token/forgejo-start-page`. The pod itself changes nothing.
-The old way, a deploy key over SSH, is only for while Forgejo leads: going back to it with ix
-leading saves past ix again. Its key stays (`k8s/secrets.yaml`, OpenBao's
-`secret/services/fzt-frontend`, romaine-life/at's deploy keys) until this pod has read and saved,
-so the pod before it can start again.
+There is no way over SSH any more: port 2222 is always Forgejo, so with ix leading it would save past ix.
 The image pulls with an hour's token OpenBao
 signs, which External Secrets refreshes into `forgejo-registry` (nelsong6/home-cluster's
 ClusterGenerator `forgejo-image-pull`; no registry token is stored, BAO-15).
