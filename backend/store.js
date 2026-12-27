@@ -15,8 +15,8 @@ const GIT_MS = 60_000;
 const TREE_ID = /^[A-Za-z0-9][A-Za-z0-9._-]*$/;
 
 export class ConflictError extends Error {
-  constructor(current) {
-    super('Tree has been modified elsewhere.');
+  constructor(current, message = 'Tree has been modified elsewhere.') {
+    super(message);
     this.current = current;
   }
 }
@@ -189,15 +189,20 @@ export class Store {
     if (problems.length) throw new InvalidTreeError(problems.join('; '));
   }
 
-  // Saves tree as the next version of id. baseVersion, when given, must be the current
-  // version, or ConflictError carries the current tree instead.
+  // Saves tree as the next version of id. baseVersion must be the current version, or
+  // ConflictError carries the current tree instead. Only a tree that was never saved takes a
+  // save without one: a page that has read nothing yet doesn't know what it would replace.
   write(id, tree, baseVersion, author) {
     return this.exclusive(async () => {
       for (let attempt = 1; ; attempt++) {
         await this.sync(true);
         const current = await this.readTree(id);
         const currentVersion = current?.version || 0;
-        if (baseVersion !== undefined && baseVersion !== null && baseVersion !== currentVersion) {
+        const noVersion = baseVersion === undefined || baseVersion === null;
+        if (noVersion && current) {
+          throw new ConflictError(current, `Not saved: the saved list (version ${currentVersion}) was never read here, and this would have replaced it.`);
+        }
+        if (!noVersion && baseVersion !== currentVersion) {
           throw new ConflictError(current);
         }
         if (id.endsWith('-menu')) await this.checkMenu(tree);

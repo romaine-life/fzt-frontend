@@ -67,6 +67,20 @@ test('a stale baseVersion is a conflict carrying the current tree', async () => 
   });
 });
 
+test('a save without a version never replaces a saved list', async () => {
+  const store = await open('no-version');
+  const before = await store.read('u-bookmarks');
+  for (const none of [undefined, null]) {
+    await assert.rejects(store.write('u-bookmarks', [{ name: 'old' }], none, actor), err => {
+      assert.ok(err instanceof ConflictError);
+      assert.deepEqual(err.current, before);
+      return true;
+    });
+  }
+  assert.deepEqual(await store.read('u-bookmarks'), before);
+  assert.equal((await store.write('new-bookmarks', [{ name: 'first' }], null, actor)).version, 1);
+});
+
 test('a menu may run built-ins and programs, which have no script in the store', async () => {
   const store = await open('builtins');
   const current = await store.read('u-menu');
@@ -146,9 +160,10 @@ test('moving entries between folders is allowed', async () => {
 test('a writer that lost the push race retries from the new main', async () => {
   const a = await open('race-a');
   const b = await open('race-b');
-  await b.write('u-bookmarks', [{ name: 'b' }], undefined, 'b');
-  // a still holds the older clone; its write without a baseVersion lands after b's.
-  const saved = await a.write('u-bookmarks', [{ name: 'a' }], undefined, 'a');
+  const { version } = await b.read('u-bookmarks');
+  await b.write('u-bookmarks', [{ name: 'b' }], version, 'b');
+  // a still holds the older clone; its write lands after b's.
+  const saved = await a.write('u-bookmarks', [{ name: 'a' }], version + 1, 'a');
   const check = await open('race-check');
   assert.deepEqual((await check.read('u-bookmarks')).tree, [{ name: 'a' }]);
   assert.equal((await check.read('u-bookmarks')).version, saved.version);

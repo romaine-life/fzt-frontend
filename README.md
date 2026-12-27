@@ -23,7 +23,9 @@ The homepage supplies auth.romaine.life's JWT and the CLI an OpenBao home token.
 Every successful write commits `trees/<id>.json` to romaine-life/at by git over HTTPS at
 `forgejo.romaine.life`: the name that goes to whoever leads the code, Forgejo or ix. When it
 is turned from one to the other the pod needs nothing: its next fetch takes the new side's
-main, and a save from an older version is refused as a conflict. If the side that answers
+main, and a save from an older version is refused as a conflict. So is one from a page that hasn't
+read the list since it was opened and so names no version (in images after v0.1.125; until then
+that one replaces what is saved, so nobody edits before a read was answered). If the side that answers
 hasn't the repo, or refuses the sign-in, nothing is saved on the other side, but only a save
 says so on the page. **A read that fails shows nothing:** the page goes on with the bookmarks
 the browser kept, /health stays 200 and no alarm comes. So before the name is turned to ix,
@@ -57,8 +59,15 @@ Its git signs in with nothing stored (`k8s/git-sign-in/`): Kubernetes signs who 
 OpenBao's role `forgejo-start-page` takes that and signs a token of five minutes, which Forgejo
 takes as its account `start-page`, which may write romaine-life/at alone (nelsong6/openbao;
 nelsong6/forgejo `k8s/configure.sh`). ix has to take the same token for the same repo.
+**So every read and save needs `bao.home.romaine.life` to answer,** and a pod that starts needs it
+too: it tries again until then. While it doesn't answer, saves fail, reads fail as above, and
+nothing is lost. Today OpenBao answers there. Should it sleep one day while ix leads, ix has to
+answer at that name for this pod as well: `auth/kubernetes/login` for the role
+`forgejo-start-page`, and `identity/oidc/token/forgejo-start-page`. The pod itself changes nothing.
 The old way, a deploy key over SSH, is only for while Forgejo leads: going back to it with ix
-leading saves past ix again.
+leading saves past ix again. Its key stays (`k8s/secrets.yaml`, OpenBao's
+`secret/services/fzt-frontend`, romaine-life/at's deploy keys) until this pod has read and saved,
+so the pod before it can start again.
 The image pulls with an hour's token OpenBao
 signs, which External Secrets refreshes into `forgejo-registry` (nelsong6/home-cluster's
 ClusterGenerator `forgejo-image-pull`; no registry token is stored, BAO-15).

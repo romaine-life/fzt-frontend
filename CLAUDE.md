@@ -55,7 +55,8 @@ so callers don't have to special-case 404.
 
 PUTs are version-checked: pass `baseVersion` equal to the version you
 read; the server returns 409 if it has moved on, with the current
-state attached so callers can merge and retry.
+state attached so callers can merge and retry. A PUT without a `baseVersion`
+gets the same 409 when the tree was saved before.
 
 ## Auth model
 
