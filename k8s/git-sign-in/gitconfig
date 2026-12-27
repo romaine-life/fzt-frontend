@@ -2,6 +2,8 @@
 [credential "https://forgejo.romaine.life"]
 	helper = "!node /etc/git-sign-in/sign-in.mjs"
 # The service does one git command at a time: a server that stops answering would hold up every other request.
+# This ends one that goes quiet once connected. One that never connects is ended by backend/store.js (GIT_MS),
+# in images after v0.1.125.
 [http]
 	lowSpeedLimit = 1
 	lowSpeedTime = 20

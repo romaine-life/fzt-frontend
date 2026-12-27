@@ -24,8 +24,11 @@ Every successful write commits `trees/<id>.json` to romaine-life/at by git over 
 `forgejo.romaine.life`: the name that goes to whoever leads the code, Forgejo or ix. When it
 is turned from one to the other the pod needs nothing: its next fetch takes the new side's
 main, and a save from an older version is refused as a conflict. If the side that answers
-hasn't the repo, or refuses the sign-in, reads and saves fail and the page says so; nothing is
-saved on the other side.
+hasn't the repo, or refuses the sign-in, nothing is saved on the other side, but only a save
+says so on the page. **A read that fails shows nothing:** the page goes on with the bookmarks
+the browser kept, /health stays 200 and no alarm comes. So before the name is turned to ix,
+romaine-life/at has to be in ix, take a push there and accept this pod's sign-in; and after the
+turn someone looks that the pod's log has a tree read answered with 200.
 Optimistic versions, push-race retries and menu invariants remain enforced.
 
 ## Deploy and publish
@@ -50,6 +53,8 @@ Its git signs in with nothing stored (`k8s/git-sign-in/`): Kubernetes signs who 
 OpenBao's role `forgejo-start-page` takes that and signs a token of five minutes, which Forgejo
 takes as its account `start-page`, which may write romaine-life/at alone (nelsong6/openbao;
 nelsong6/forgejo `k8s/configure.sh`). ix has to take the same token for the same repo.
+The old way, a deploy key over SSH, is only for while Forgejo leads: going back to it with ix
+leading saves past ix again.
 The image pulls with an hour's token OpenBao
 signs, which External Secrets refreshes into `forgejo-registry` (nelsong6/home-cluster's
 ClusterGenerator `forgejo-image-pull`; no registry token is stored, BAO-15).
