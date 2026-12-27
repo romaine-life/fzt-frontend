@@ -1,0 +1,7 @@
+# git's settings in the pod (GIT_CONFIG_GLOBAL, ../deployment.yaml).
+[credential "https://forgejo.romaine.life"]
+	helper = "!node /etc/git-sign-in/sign-in.mjs"
+# The service does one git command at a time: a server that stops answering would hold up every other request.
+[http]
+	lowSpeedLimit = 1
+	lowSpeedTime = 20

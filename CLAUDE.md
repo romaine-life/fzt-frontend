@@ -102,8 +102,9 @@ tool's program is named (HOMECFG-213). A PUT that breaks it returns 422 with the
 reasons. The menu is edited only this way, by Claude sessions: the at menu has no
 edit or save commands.
 
-The backend pushes with a deploy key scoped to that one repo, read at startup from
-OpenBao `secret/services/fzt-frontend` as `store-deploy-key`, copied in by the home cluster's External Secrets, with Forgejo's host key pinned.
+The backend pushes by HTTPS at the first name, `forgejo.romaine.life`, with a five-minute token
+for that one repo (`k8s/git-sign-in/`; README, Deploy and publish). Never by SSH: port 2222 is
+always Forgejo, so with ix leading the code a save would go where nobody looks.
 
 The Cosmos container this replaced (`HomepageDB.fzt-frontend-data`) is archived,
 every version, in the store at `archive/cosmos-export.jsonl.gz`.

@@ -7,3 +7,9 @@ resources:
   - deployment.yaml
   - service.yaml
   - route.yaml
+# git's sign-in; its name changes with its files, so a change starts a new pod.
+configMapGenerator:
+  - name: git-sign-in
+    files:
+      - git-sign-in/gitconfig
+      - git-sign-in/sign-in.mjs

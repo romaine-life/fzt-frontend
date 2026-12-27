@@ -18,6 +18,8 @@ spec:
       labels:
         app: fzt-frontend
     spec:
+      # OpenBao's role forgejo-start-page takes this account in this namespace alone.
+      serviceAccountName: forgejo-start-page
       imagePullSecrets:
         - name: forgejo-registry
       # The pod's pause process is PID 1 and reaps the processes git leaves behind (a detached
@@ -38,12 +40,14 @@ spec:
           env:
             - name: PORT
               value: "3000"
+            # The name that goes to whoever leads the code, Forgejo or ix, through the Gateway. Never
+            # over SSH: port 2222 is always Forgejo, so with ix leading a save there would be lost.
             - name: STORE_REPO
-              value: ssh://git@forgejo.romaine.life:2222/romaine-life/at.git
+              value: https://forgejo.romaine.life/romaine-life/at.git
             - name: STORE_DIR
               value: /tmp/at-store
-            - name: STORE_DEPLOY_KEY_FILE
-              value: /run/secrets/store-deploy-key/store-deploy-key
+            - name: GIT_CONFIG_GLOBAL
+              value: /etc/git-sign-in/gitconfig
           ports:
             - name: http
               containerPort: 3000
@@ -66,14 +70,24 @@ spec:
           volumeMounts:
             - name: tmp
               mountPath: /tmp
-            - name: store-deploy-key
-              mountPath: /run/secrets/store-deploy-key
+            - name: git-sign-in
+              mountPath: /etc/git-sign-in
+              readOnly: true
+            - name: bao
+              mountPath: /run/bao
               readOnly: true
       volumes:
         - name: tmp
           emptyDir: {}
-        # The backend copies the key into /tmp with its own permissions before ssh uses it.
-        - name: store-deploy-key
-          secret:
-            secretName: store-deploy-key
+        - name: git-sign-in
+          configMap:
+            name: git-sign-in
+        # Who this pod is, signed by Kubernetes for OpenBao alone (git-sign-in/sign-in.mjs).
+        - name: bao
+          projected:
             defaultMode: 0440
+            sources:
+              - serviceAccountToken:
+                  path: token
+                  audience: https://bao.home.romaine.life
+                  expirationSeconds: 3600

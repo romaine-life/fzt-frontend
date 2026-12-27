@@ -20,10 +20,12 @@ It does not issue credentials or have a browser login UI. /health is the
 unauthenticated operational probe; /fzt/tree/:id requires authentication.
 The homepage supplies auth.romaine.life's JWT and the CLI an OpenBao home token.
 
-Every successful write commits `trees/<id>.json` to romaine-life/at on Forgejo
-through SSH on the home network. The write deploy key belongs to that repo
-only. `backend/forgejo-known-hosts` pins the host key obtained directly from
-the NAS's Forgejo container; keys learned from the network are never accepted.
+Every successful write commits `trees/<id>.json` to romaine-life/at by git over HTTPS at
+`forgejo.romaine.life`: the name that goes to whoever leads the code, Forgejo or ix. When it
+is turned from one to the other the pod needs nothing: its next fetch takes the new side's
+main, and a save from an older version is refused as a conflict. If the side that answers
+hasn't the repo, or refuses the sign-in, reads and saves fail and the page says so; nothing is
+saved on the other side.
 Optimistic versions, push-race retries and menu invariants remain enforced.
 
 ## Deploy and publish
@@ -44,15 +46,16 @@ before stopping the old one. The home name, fzt-frontend.home.romaine.life, poin
 the cluster in the NAS's DNS Server, and the cluster's gateway serves it with the
 `*.home.romaine.life` certificate. No public DNS record or router forward is needed.
 
-The deploy key is OpenBao's `secret/services/fzt-frontend` (`store-deploy-key`), which
-External Secrets copies into the namespace. The image pulls with an hour's token OpenBao
+Its git signs in with nothing stored (`k8s/git-sign-in/`): Kubernetes signs who the pod is,
+OpenBao's role `forgejo-start-page` takes that and signs a token of five minutes, which Forgejo
+takes as its account `start-page`, which may write romaine-life/at alone (nelsong6/openbao;
+nelsong6/forgejo `k8s/configure.sh`). ix has to take the same token for the same repo.
+The image pulls with an hour's token OpenBao
 signs, which External Secrets refreshes into `forgejo-registry` (nelsong6/home-cluster's
-ClusterGenerator `forgejo-image-pull`; no registry token is stored, BAO-15). To replace the deploy key, write the new one
-there as the NAS (`sudo /volume1/docker/homesvc/homesvc import-secrets fzt-frontend`, a
-JSON object on stdin, never a credential in an argument); the pod picks it up on its
-next start. The clone and SSH working files live in /tmp and are rebuilt on every start.
-There is no durable service state beyond at and the key: nas-backup's Forgejo job backs
-up repositories, and its OpenBao job backs up the secret.
+ClusterGenerator `forgejo-image-pull`; no registry token is stored, BAO-15).
+The clone lies in /tmp and is made anew on every start.
+There is no durable service state beyond at: nas-backup's Forgejo job backs
+up repositories.
 
 The route's annotations are its down alert: the NAS's `homesvc health` checks
 /health each minute and alerts through ntfy. Its logs are in the pile:
