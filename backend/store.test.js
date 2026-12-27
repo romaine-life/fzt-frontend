@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { mkdtemp, mkdir, writeFile } from 'node:fs/promises';
+import net from 'node:net';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { Store, ConflictError, InvalidTreeError, splitArgs } from './store.js';
@@ -156,4 +157,31 @@ test('a writer that lost the push race retries from the new main', async () => {
 test('tree ids cannot leave the trees folder', async () => {
   const store = await open('ids');
   await assert.rejects(store.read('../commands/x'), InvalidTreeError);
+});
+
+test('a save whose push is refused is not read back as if it were saved', async () => {
+  const store = await open('refused');
+  const before = await store.read('u-bookmarks');
+  await exec('git', ['-C', store.dir, 'remote', 'set-url', '--push', 'origin', path.join(root, 'nowhere.git')]);
+  await assert.rejects(store.write('u-bookmarks', [{ name: 'lost' }], before.version, actor));
+  assert.deepEqual(await store.read('u-bookmarks'), before);
+});
+
+test('a server that never answers does not hold up the store for good', { timeout: 4000 }, async () => {
+  const store = await open('silent');
+  const held = new Set();
+  const silent = net.createServer(s => held.add(s)).listen(0, '127.0.0.1');
+  await new Promise(resolve => silent.once('listening', resolve));
+  try {
+    await exec('git', ['-C', store.dir, 'remote', 'set-url', 'origin', `http://127.0.0.1:${silent.address().port}/at.git`]);
+    store.fetchedAt = 0;
+    store.gitMs = 500;
+    await assert.rejects(store.read('u-bookmarks'));
+    await exec('git', ['-C', store.dir, 'remote', 'set-url', 'origin', remote]);
+    store.gitMs = 60_000;
+    assert.ok((await store.read('u-bookmarks')).version);
+  } finally {
+    for (const s of held) s.destroy();
+    silent.close();
+  }
 });

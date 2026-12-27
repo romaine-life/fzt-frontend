@@ -10,6 +10,8 @@ const exec = promisify(execFile);
 
 const FRESH_MS = 5000;
 const PUSH_ATTEMPTS = 3;
+// The longest one git command may take: the next one waits for it, and git sets no limit on connecting.
+const GIT_MS = 60_000;
 const TREE_ID = /^[A-Za-z0-9][A-Za-z0-9._-]*$/;
 
 export class ConflictError extends Error {
@@ -98,6 +100,7 @@ export class Store {
     this.dir = dir;
     this.env = env;
     this.fetchedAt = 0;
+    this.gitMs = GIT_MS;
     this.queue = Promise.resolve();
   }
 
@@ -126,7 +129,7 @@ export class Store {
   }
 
   git(...args) {
-    return exec('git', ['-C', this.dir, ...args], { env: this.env });
+    return exec('git', ['-C', this.dir, ...args], { env: this.env, timeout: this.gitMs });
   }
 
   exclusive(fn) {
@@ -199,6 +202,8 @@ export class Store {
         }
         if (id.endsWith('-menu')) await this.checkMenu(tree);
         const doc = { version: currentVersion + 1, updatedAt: new Date().toISOString(), tree };
+        // Until the push is through, the clone holds what isn't saved: the next read must fetch first.
+        this.fetchedAt = 0;
         await mkdir(path.join(this.dir, 'trees'), { recursive: true });
         await writeFile(this.treeFile(id), `${JSON.stringify(doc, null, 2)}\n`);
         await this.git('add', `trees/${id}.json`);
