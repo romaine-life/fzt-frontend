@@ -27,8 +27,12 @@ main, and a save from an older version is refused as a conflict. If the side tha
 hasn't the repo, or refuses the sign-in, nothing is saved on the other side, but only a save
 says so on the page. **A read that fails shows nothing:** the page goes on with the bookmarks
 the browser kept, /health stays 200 and no alarm comes. So before the name is turned to ix,
-romaine-life/at has to be in ix, take a push there and accept this pod's sign-in; and after the
-turn someone looks that the pod's log has a tree read answered with 200.
+romaine-life/at has to be in ix, take a push there and accept this pod's sign-in, and
+**its main has to be the same commit on both sides** (`git ls-remote <address> main`): the pod
+takes whatever main answers, so an older copy shows without the latest bookmarks and looks well.
+The same goes for turning it back. After the turn someone looks that the pod's log has a tree
+read answered with 200 or 304 (304, unchanged, is the usual answer; a failed read is a 500), and
+that main is still that commit or a later one.
 Optimistic versions, push-race retries and menu invariants remain enforced.
 
 ## Deploy and publish

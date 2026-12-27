@@ -96,16 +96,16 @@ function* menuActions(tree, where = '') {
 }
 
 export class Store {
-  constructor(dir, env) {
+  constructor(dir, env, gitMs) {
     this.dir = dir;
     this.env = env;
     this.fetchedAt = 0;
-    this.gitMs = GIT_MS;
+    this.gitMs = gitMs;
     this.queue = Promise.resolve();
   }
 
   // repoUrl is an SSH URL when deployKey is given, otherwise any URL git can push to.
-  static async open({ repoUrl, dir, deployKey, knownHosts }) {
+  static async open({ repoUrl, dir, deployKey, knownHosts, gitMs = GIT_MS }) {
     const env = { ...process.env, GIT_TERMINAL_PROMPT: '0' };
     if (deployKey) {
       if (!knownHosts?.trim()) throw new Error('A pinned SSH host key is required with a deploy key');
@@ -120,8 +120,8 @@ export class Store {
       env.GIT_SSH_COMMAND = `ssh -i ${q(keyFile)} -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UpdateHostKeys=no -o GlobalKnownHostsFile=/dev/null -o UserKnownHostsFile=${q(hostsFile)}`;
     }
     await rm(dir, { recursive: true, force: true });
-    await exec('git', ['clone', '-q', repoUrl, dir], { env });
-    const store = new Store(dir, env);
+    await exec('git', ['clone', '-q', repoUrl, dir], { env, timeout: gitMs });
+    const store = new Store(dir, env, gitMs);
     await store.git('config', 'user.name', 'fzt-frontend');
     await store.git('config', 'user.email', 'fzt-frontend@romaine.life');
     store.fetchedAt = Date.now();

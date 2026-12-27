@@ -167,21 +167,31 @@ test('a save whose push is refused is not read back as if it were saved', async 
   assert.deepEqual(await store.read('u-bookmarks'), before);
 });
 
-test('a server that never answers does not hold up the store for good', { timeout: 4000 }, async () => {
+test('a server that never answers does not hold up the store for good', async () => {
   const store = await open('silent');
   const held = new Set();
   const silent = net.createServer(s => held.add(s)).listen(0, '127.0.0.1');
   await new Promise(resolve => silent.once('listening', resolve));
+  // The server goes away after three seconds, so without the limit this fails and still ends.
+  let waited = false;
+  const away = () => {
+    for (const s of held) s.destroy();
+    silent.close();
+  };
+  const timer = setTimeout(() => { waited = true; away(); }, 3000);
   try {
-    await exec('git', ['-C', store.dir, 'remote', 'set-url', 'origin', `http://127.0.0.1:${silent.address().port}/at.git`]);
+    const url = `http://127.0.0.1:${silent.address().port}/at.git`;
+    await assert.rejects(Store.open({ repoUrl: url, dir: path.join(root, 'silent-clone'), gitMs: 500 }));
+    await exec('git', ['-C', store.dir, 'remote', 'set-url', 'origin', url]);
     store.fetchedAt = 0;
     store.gitMs = 500;
     await assert.rejects(store.read('u-bookmarks'));
     await exec('git', ['-C', store.dir, 'remote', 'set-url', 'origin', remote]);
     store.gitMs = 60_000;
     assert.ok((await store.read('u-bookmarks')).version);
+    assert.equal(waited, false);
   } finally {
-    for (const s of held) s.destroy();
-    silent.close();
+    clearTimeout(timer);
+    away();
   }
 });
