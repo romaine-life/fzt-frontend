@@ -39,6 +39,10 @@ Optimistic versions, push-race retries and menu invariants remain enforced.
 
 ## Deploy and publish
 
+**While CI is off** the image is made by hand: `image/make.sh romaine-life/fzt-frontend main <next version>`
+in nelsong6/home-cluster (its README, "A web image by hand"). Its last line is what goes in `image` in
+`k8s/deployment.yaml`; pushed to main, Argo CD brings it. With CI on:
+
 After merging a green PR, the Forgejo CI builds and smoke-tests the real image,
 publishes it under forgejo.romaine.life/romaine-life/fzt-frontend with the next
 v0.1.N tag. `k8s/deployment.yaml` pins the tested
