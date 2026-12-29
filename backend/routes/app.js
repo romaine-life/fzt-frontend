@@ -46,10 +46,11 @@ export function createFztFrontendRoutes({ requireAuth, store }) {
       && !item.action && !item.url && item.ref === undefined && item._ref === undefined));
   }
 
+  // A machine's: its owner's menu and bookmarks, and <owner>-ix, the menu ix itself shows.
   function canWriteTree(actor, id) {
     if (actor?.purpose !== 'machine') return true;
     const owner = actor.apps?.fzt?.owner_sub;
-    return typeof owner === 'string' && owner !== '' && (id === `${owner}-menu` || id === `${owner}-bookmarks`);
+    return typeof owner === 'string' && owner !== '' && ['menu', 'bookmarks', 'ix'].some(which => id === `${owner}-${which}`);
   }
 
   async function resolveRefs(items, visited = new Set()) {

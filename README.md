@@ -13,7 +13,9 @@ The backend verifies two kinds of token. Browsers present auth.romaine.life JWTs
 checked against its JWKS for the first-party issuer, audience and identity claims.
 Home machines present OpenBao tokens for role fzt-frontend, checked against OpenBao's
 published keys alone, so no cloud is in their path. A machine may write only its
-explicit owner's menu and bookmarks, and its writes record it as the Git author.
+explicit owner's menu, bookmarks and `<owner>-ix`, and its writes record it as the Git author.
+`<owner>-ix` is the menu ix shows (ix/outside `src/menu_line.c`): its entries run ix's own tools, so it is a tree
+beside the at menu, and the rule that every command in at has an entry isn't for it. Its links are the bookmarks.
 auth.romaine.life signs in people only: its machine, service and device tokens are
 refused. The access log's `caller=` names each request's token kind.
 It does not issue credentials or have a browser login UI. /health is the
