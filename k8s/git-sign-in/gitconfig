@@ -1,6 +1,11 @@
 # git's settings in the pod (GIT_CONFIG_GLOBAL, ../deployment.yaml).
 [credential "https://forgejo.romaine.life"]
 	helper = "!node /etc/git-sign-in/sign-in.mjs"
+# The store is in ix's git (nelsong6/git-service, TURN.md), at its own address: straight, not by the gateway.
+[url "https://ix.home.romaine.life/git/romaine-life/at"]
+	insteadOf = https://forgejo.romaine.life/romaine-life/at
+[credential "https://ix.home.romaine.life"]
+	helper = "!node /etc/git-sign-in/sign-in.mjs"
 # The service does one git command at a time: a server that stops answering would hold up every other request.
 # This ends one that goes quiet once connected. One that never connects is ended by backend/store.js (GIT_MS),
 # in images after v0.1.125.
