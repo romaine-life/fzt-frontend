@@ -46,7 +46,7 @@ in nelsong6/home-cluster (its README, "A web image by hand"). Its last line is w
 `k8s/deployment.yaml`; pushed to main, Argo CD brings it. Then tag the built commit with that version. With CI on:
 
 After merging a green PR, the Forgejo CI builds and smoke-tests the real image,
-publishes it under forgejo.romaine.life/romaine-life/fzt-frontend with the next
+publishes it under artifacts.home.romaine.life/romaine-life/fzt-frontend with the next
 v0.1.N tag. `k8s/deployment.yaml` pins the tested
 release by tag and digest. The same run opens a PR moving the pin to the new tag, with the
 digest the registry holds for it, and has Forgejo merge it

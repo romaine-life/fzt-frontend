@@ -36,14 +36,14 @@ spec:
       containers:
         - name: fzt-frontend
           # The release is built and tested by .forgejo/workflows/ci.yml; no mutable tag.
-          image: forgejo.romaine.life/service-images/fzt-frontend:v0.1.126@sha256:f0671c38cadef6c85115b51329c1c81efc12a12a392f69e7f18a1302c7146660
+          image: artifacts.home.romaine.life/service-images/fzt-frontend:v0.1.126@sha256:f0671c38cadef6c85115b51329c1c81efc12a12a392f69e7f18a1302c7146660
           env:
             - name: PORT
               value: "3000"
             # The name that goes to whoever leads the code, Forgejo or ix, through the Gateway. Never
             # over SSH: port 2222 is always Forgejo, so with ix leading a save there would be lost.
             - name: STORE_REPO
-              value: https://forgejo.romaine.life/romaine-life/at.git
+              value: https://git.home.romaine.life/romaine-life/at.git
             - name: STORE_DIR
               value: /tmp/at-store
             - name: GIT_CONFIG_GLOBAL

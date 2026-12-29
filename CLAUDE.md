@@ -85,7 +85,7 @@ names each request's token kind: `home device=…`, `auth human sub=…`, or
 
 ## Store
 
-Trees live in the private repo [romaine-life/at](https://forgejo.romaine.life/romaine-life/at),
+Trees live in the private repo [romaine-life/at](https://git.home.romaine.life/romaine-life/at),
 which also holds the `at` menu's commands, as `trees/<id>.json`:
 `{ "version": N, "updatedAt": ISO8601, "tree": <array or object> }`.
 `backend/store.js` keeps a clone. A PUT is a commit pushed straight to that repo's
